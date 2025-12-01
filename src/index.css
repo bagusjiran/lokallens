@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  /* Hapus warna background gelap bawaan agar ikut style Chatbot */
+  background-color: #ffffff; 
+  color: #242424;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Hapus display: flex dan place-items: center yang membuat tampilan aneh */
+}

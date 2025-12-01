@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat AI Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="menu-btn">
+                <i class="material-icons">menu</i>
+            </div>
+            <div class="new-chat-btn">
+                <i class="material-icons">add</i>
+                <span>Chat Baru</span>
+            </div>
+            <div class="recent-chats">
+                <p>Baru-baru ini</p>
+                <div class="chat-item"><i class="material-icons">chat_bubble_outline</i> Belajar Node.js</div>
+                <div class="chat-item"><i class="material-icons">chat_bubble_outline</i> Resep Masakan</div>
+            </div>
+            <div class="bottom-settings">
+                <div class="setting-item"><i class="material-icons">help</i> Bantuan</div>
+                <div class="setting-item"><i class="material-icons">history</i> Aktivitas</div>
+                <div class="setting-item"><i class="material-icons">settings</i> Setelan</div>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="top-bar">
+                <span class="model-name">Gemini Clone</span>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="greeting">
+                    <h1>Halo, User</h1>
+                    <p>Bagaimana saya bisa membantu Anda hari ini?</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="userInput" placeholder="Masukkan perintah di sini..." autocomplete="off">
+                    <button id="sendBtn" class="send-btn">
+                        <i class="material-icons">send</i>
+                    </button>
+                </div>
+                <p class="disclaimer">AI mungkin menampilkan info yang tidak akurat.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
