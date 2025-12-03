@@ -53,7 +53,7 @@ const Chatbot = () => {
     try {
       // Inisialisasi Gemini dengan Key dari .env
       const genAI = new GoogleGenerativeAI(API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
       const result = await model.generateContent(currentInput);
       const response = await result.response;
@@ -98,48 +98,81 @@ const Chatbot = () => {
     <div className="flex w-full h-screen font-sans bg-[#131314] text-gray-200 overflow-hidden">
       
       {/* --- SIDEBAR (KIRI) --- */}
-      <div className={`${isSidebarOpen ? 'w-[280px]' : 'w-[70px]'} hidden md:flex flex-col justify-between bg-[#1E1F20] p-4 transition-all duration-300 ease-in-out`}>
-        <div>
-          <div 
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-2 mb-8 cursor-pointer hover:bg-gray-700 rounded-full w-fit transition-colors"
-          >
-            <Menu className="text-gray-300" size={24} />
-          </div>
+      
+      {/* 1. Overlay Hitam untuk Mobile (Agar bisa klik luar untuk menutup) */}
+      {isSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden transition-opacity"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
 
-          <div 
-            onClick={() => setMessages([])}
-            className={`flex items-center gap-3 bg-[#1A1A1C] hover:bg-[#333537] text-gray-300 py-3 px-4 rounded-full cursor-pointer transition-all duration-300 w-fit ${isSidebarOpen ? 'w-[140px]' : ''} mb-6`}
-          >
-            <Plus size={20} className="text-gray-400" />
-            {isSidebarOpen && <span className="text-sm font-medium text-gray-400">Obrolan Baru</span>}
-          </div>
+      {/* 2. Container Sidebar Utama */}
+      <div className={`
+        fixed inset-y-0 left-0 z-50 h-full bg-[#1E1F20] transition-all duration-300 ease-in-out flex flex-col border-r border-gray-700
+        ${/* LOGIKA LEBAR: Jika buka 280px, jika tutup 80px (cukup untuk ikon) */ ''}
+        ${isSidebarOpen ? 'w-[280px]' : 'w-[80px]'}
+        ${/* LOGIKA MOBILE: Sembunyi ke kiri (-translate-x-full) jika tutup */ ''}
+        ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'} 
+        md:relative
+      `}>
+        
+        {/* Wrapper Konten dengan Padding */}
+        <div className="flex flex-col h-full p-4 justify-between">
+            <div>
+              {/* Tombol Menu (Hamburger) */}
+              <div 
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                className={`p-2 mb-8 cursor-pointer hover:bg-gray-700 rounded-full w-fit transition-colors ${!isSidebarOpen ? 'mx-auto' : ''}`}
+              >
+                <Menu className="text-gray-300" size={24} />
+              </div>
 
-          {isSidebarOpen && (
-            <div className="px-2 animate-fadeIn">
-              <p className="text-xs font-medium text-gray-400 mb-3">Terbaru</p>
-              <div className="flex items-center gap-3 text-gray-300 hover:bg-[#333537] p-2 rounded-full cursor-pointer text-sm">
-                <MessageSquare size={16} />
-                <span className="truncate">Riwayat chat...</span>
+              {/* Tombol Chat Baru */}
+              <div 
+                onClick={() => setMessages([])}
+                className={`
+                  flex items-center gap-3 bg-[#1A1A1C] hover:bg-[#333537] text-gray-300 
+                  py-3 px-4 rounded-full cursor-pointer transition-all duration-300 
+                  ${/* Jika sidebar tutup, buat jadi bulat & rata tengah */ ''}
+                  ${isSidebarOpen ? 'w-[140px]' : 'w-12 h-12 justify-center mx-auto px-0'} 
+                  mb-6
+                `}
+                title="Obrolan Baru"
+              >
+                <Plus size={20} className="text-gray-400 shrink-0" />
+                {/* Teks disembunyikan total jika sidebar tutup agar tidak berantakan */}
+                <span className={`text-sm font-medium text-gray-400 whitespace-nowrap overflow-hidden transition-all ${isSidebarOpen ? 'opacity-100 w-auto' : 'opacity-0 w-0 hidden'}`}>
+                   Obrolan Baru
+                </span>
+              </div>
+
+              {/* List Riwayat (Hanya Tampil Jika Terbuka) */}
+              {isSidebarOpen && (
+                <div className="px-2 animate-fadeIn">
+                  <p className="text-xs font-medium text-gray-400 mb-3">Terbaru</p>
+                  <div className="flex items-center gap-3 text-gray-300 hover:bg-[#333537] p-2 rounded-full cursor-pointer text-sm">
+                    <MessageSquare size={16} />
+                    <span className="truncate">Riwayat chat...</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Bagian Bawah Sidebar (Settings & User) */}
+            <div className="space-y-1">
+              <div className={`flex items-center gap-3 text-gray-300 hover:bg-[#333537] p-3 rounded-full cursor-pointer ${!isSidebarOpen ? 'justify-center' : ''}`} title="Setelan">
+                 <Settings size={20} />
+                 {isSidebarOpen && <span className="text-sm">Setelan</span>}
+              </div>
+              
+              <div className={`mt-2 flex items-center gap-3 p-2 cursor-pointer ${!isSidebarOpen ? 'justify-center' : ''}`} title="Akun">
+                <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-xs shrink-0">
+                  U
+                </div>
+                {isSidebarOpen && <span className="text-sm text-gray-200 truncate">User</span>}
               </div>
             </div>
-          )}
-        </div>
-
-        {/* --- BAGIAN BAWAH SIDEBAR --- */}
-        <div className="space-y-1">
-          
-          <div className={`flex items-center gap-3 text-gray-300 hover:bg-[#333537] p-3 rounded-full cursor-pointer ${!isSidebarOpen && 'justify-center'}`}>
-             <Settings size={20} />
-             {isSidebarOpen && <span className="text-sm">Setelan</span>}
-          </div>
-          
-          <div className={`mt-2 flex items-center gap-3 p-2 cursor-pointer ${!isSidebarOpen && 'justify-center'}`}>
-            <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-xs">
-              U
-            </div>
-            {isSidebarOpen && <span className="text-sm text-gray-200">User</span>}
-          </div>
         </div>
       </div>
 
